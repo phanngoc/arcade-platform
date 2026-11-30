@@ -87,6 +87,20 @@ export class RoomManager {
 
   get(gameId: string, code: string): RoomHost | undefined { return this.rooms.get(this.key(gameId, code)) }
 
+  /**
+   * Phòng ghép trận đang chờ người, lâu nhất trước (công bằng: ai chờ trước
+   * được ghép trước). Chỉ tìm trên node này — ở M1 chỉ có một node; M2 nhiều
+   * node thì hàng chờ phải lên Redis.
+   */
+  findQuick(gameId: string, mode: string, playerId: string): RoomHost | undefined {
+    let best: RoomHost | undefined
+    for (const r of this.rooms.values()) {
+      if (r.gameId !== gameId || !r.matchable(mode, playerId)) continue
+      if (!best || r.createdAt < best.createdAt) best = r
+    }
+    return best
+  }
+
   /** Một nhịp scheduler: tick các phòng tới hạn, thu hồi phòng hết hạn, gia hạn registry. */
   private step(): void {
     const nowClock = Number(process.hrtime.bigint() / 1000n) / 1000

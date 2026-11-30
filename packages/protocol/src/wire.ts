@@ -9,6 +9,8 @@ export type C2S =
   | { t: 'hello'; token: string; v: number }
   | { t: 'create'; mode: string; opts?: Record<string, unknown>; name?: string }
   | { t: 'join'; code: string; name?: string }
+  /** Tự ghép trận: vào phòng đang chờ cùng game + mode, không có thì tạo phòng mới và chờ. */
+  | { t: 'quick'; mode: string; opts?: Record<string, unknown>; name?: string }
   | { t: 'rejoin'; session: string }
   | { t: 'msg'; n: string; d?: unknown }
   | { t: 'pong'; id: number }

@@ -68,6 +68,8 @@ export class RoomHost {
   players = new Map<string, PlayerConn>()
   seq = 0
   locked = false
+  /** Phòng sinh ra từ ghép trận (`quick`) — chỉ những phòng này mới nhận người lạ vào tự động. */
+  quick = false
   disposed = false
   disposeReason: string | null = null
   createdAt = Date.now()
@@ -128,6 +130,19 @@ export class RoomHost {
     if (this.locked) return { ok: false, code: 'ROOM_LOCKED' }
     if (this.players.size >= this.limits.maxPlayers) return { ok: false, code: 'ROOM_FULL' }
     return { ok: true }
+  }
+
+  /**
+   * Còn ghép trận được không: phòng quick, chưa khoá, còn chỗ, có ít nhất một
+   * người đang CHỜ THẬT (live) và người gọi chưa ở trong phòng. Phòng mà người
+   * chờ đã rớt mạng thì bỏ qua — ghép vào đó là ghép với một cái ghế trống.
+   */
+  matchable(mode: string, playerId: string): boolean {
+    if (!this.quick || this.disposed || this.locked || this.mode !== mode) return false
+    if (this.players.size === 0 || this.players.size >= this.limits.maxPlayers) return false
+    if (this.players.has(playerId)) return false
+    for (const p of this.players.values()) if (!p.live) return false
+    return true
   }
 
   addPlayer(p: PlayerConn): void {
