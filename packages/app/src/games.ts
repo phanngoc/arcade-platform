@@ -5,7 +5,7 @@ import { sql } from '@arcade/core'
 import type { GameDef } from '@arcade/roomd'
 
 type Manifest = {
-  runtime?: { mode?: string; tick_rate?: number; max_players?: number; idle_timeout_sec?: number; reconnect_window_sec?: number }
+  runtime?: { mode?: string; rooms?: boolean; tick_rate?: number; max_players?: number; idle_timeout_sec?: number; reconnect_window_sec?: number }
   limits?: { state_bytes?: number; msg_per_sec?: number; cpu_ms_per_tick?: number }
 }
 
@@ -18,7 +18,10 @@ export async function loadGameDefs(gamesDir: string): Promise<GameDef[]> {
     // Room module là tuỳ chọn: game offline không có server/room.js và không
     // chạm vào rủi ro sandbox chút nào.
     const p = join(gamesDir, r.id, 'server', 'room.js')
-    const roomSource = mode !== 'offline' && existsSync(p) ? readFileSync(p, 'utf8') : null
+    // `rooms: true` = game offline (điểm client nộp như cũ) nhưng CÓ thêm chế độ
+    // phòng realtime, vd castle: chiến dịch đấu máy + Đấu Online 1v1.
+    const wantsRooms = mode !== 'offline' || m.runtime?.rooms === true
+    const roomSource = wantsRooms && existsSync(p) ? readFileSync(p, 'utf8') : null
     out.push({
       gameId: r.id,
       mode,

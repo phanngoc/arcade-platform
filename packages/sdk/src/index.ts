@@ -181,6 +181,16 @@ class Client {
       await r.connect()
       return r
     },
+    /**
+     * Tự ghép trận: vào phòng đang chờ cùng mode, không có thì tạo phòng và chờ.
+     * Resolve ngay khi vào phòng (có thể chỉ có một mình) — game tự hiển thị
+     * "đang tìm đối thủ" cho tới khi room module báo đủ người.
+     */
+    quick: async (mode = 'default', name?: string, opts?: unknown): Promise<Room> => {
+      const r = new Room({ wsUrl: await this.pickNode(), token: this.access!, name }, { kind: 'quick', mode, opts })
+      await r.connect()
+      return r
+    },
     /** Mã phòng trong URL (?room=XXXX) — đường vào từ link mời. */
     codeFromUrl: (): string | null => {
       if (typeof location === 'undefined') return null

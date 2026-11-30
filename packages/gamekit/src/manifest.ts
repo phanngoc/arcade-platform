@@ -23,6 +23,8 @@ export type Manifest = {
   }
   runtime: {
     mode: Mode
+    /** Game offline nhưng có thêm phòng realtime (vd castle: đấu máy + Đấu Online). */
+    rooms?: boolean
     tick_rate?: number
     max_players?: number
     idle_timeout_sec?: number
@@ -65,6 +67,7 @@ export const SCHEMA: Record<keyof Manifest, Record<string, Field>> = {
   },
   runtime: {
     mode: { t: 'string', required: true, enum: MODES },
+    rooms: { t: 'bool' },
     tick_rate: { t: 'int', min: 1, max: 60 },
     max_players: { t: 'int', min: 1, max: 64 },
     idle_timeout_sec: { t: 'int', min: 5, max: 3600 },
@@ -123,7 +126,7 @@ export function parseManifest(src: string): { manifest?: Manifest; problems: Pro
     }
   }
   const runtime = out.runtime as Manifest['runtime'] | undefined
-  if (runtime?.mode === 'offline') {
+  if (runtime?.mode === 'offline' && !runtime.rooms) {
     for (const k of ROOM_ONLY) {
       if (k in runtime) problems.push({ level: 'warning', where: `runtime.${k}`, message: 'game offline không có phòng — khoá này không có tác dụng' })
     }

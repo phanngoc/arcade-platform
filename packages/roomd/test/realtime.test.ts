@@ -254,3 +254,54 @@ test('/metrics phơi số đo phòng và tick', async () => {
     assert.ok(r.body.includes(k), `thiếu số đo ${k}`)
   }
 })
+
+// ── Ghép trận (quick) ────────────────────────────────────────────────────────
+async function quick(mode: string, playerId?: string): Promise<TestClient> {
+  const c = await client(MP, playerId)
+  c.send({ t: 'quick', mode, name: 'Q' })
+  await c.waitFor(() => !!c.welcome, 'welcome sau quick')
+  return c
+}
+
+test('quick: người thứ hai vào ĐÚNG phòng người thứ nhất đang chờ', async () => {
+  const mode = 'q-basic'
+  const a = await quick(mode)
+  assert.equal(a.welcome!.isHost, true, 'không có ai chờ -> tạo phòng mới')
+  const b = await quick(mode)
+  assert.equal(b.welcome!.code, a.welcome!.code)
+  assert.equal(b.welcome!.isHost, false)
+  // phòng 2 người đã đầy -> người thứ ba phải sang phòng mới, không bị ROOM_FULL
+  const c = await quick(mode)
+  assert.notEqual(c.welcome!.code, a.welcome!.code)
+  assert.deepEqual(c.errors, [])
+})
+
+test('quick: hai người bấm CÙNG LÚC vẫn gặp nhau (không mỗi người một phòng)', async () => {
+  const mode = 'q-race'
+  const [a, b] = await Promise.all([client(), client()])
+  a.send({ t: 'quick', mode }); b.send({ t: 'quick', mode })
+  await a.waitFor(() => !!a.welcome, 'A'); await b.waitFor(() => !!b.welcome, 'B')
+  assert.equal(a.welcome!.code, b.welcome!.code)
+  assert.notEqual(a.welcome!.isHost, b.welcome!.isHost, 'đúng một người là chủ phòng')
+})
+
+test('quick: không ghép với chính mình, không ghép khác mode, bỏ qua phòng người chờ đã rớt mạng', async () => {
+  const a = await quick('q-self')
+  const again = await quick('q-self', a.welcome!.playerId)       // cùng người chơi, tab thứ hai
+  assert.notEqual(again.welcome!.code, a.welcome!.code, 'không được tự đấu với mình')
+
+  const other = await quick('q-other-mode')
+  assert.notEqual(other.welcome!.code, a.welcome!.code)
+
+  const ghost = await quick('q-ghost')
+  ghost.ws.terminate()
+  await new Promise((r) => setTimeout(r, 200))
+  const late = await quick('q-ghost')
+  assert.notEqual(late.welcome!.code, ghost.welcome!.code, 'người chờ đã rớt -> phòng mới')
+})
+
+test('quick: phòng tạo bằng create (mã mời) KHÔNG bị ghép người lạ vào', async () => {
+  const a = await host(MP)                  // mode 'coop', phòng riêng
+  const q = await quick('coop')
+  assert.notEqual(q.welcome!.code, a.welcome!.code)
+})

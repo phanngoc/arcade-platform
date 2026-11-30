@@ -41,7 +41,10 @@ export class Room {
   private closedByUser = false
   private retry = 0
   private opts: RoomOpts
-  private intent: { kind: 'create'; mode: string; opts?: unknown } | { kind: 'join'; code: string }
+  private intent:
+    | { kind: 'create'; mode: string; opts?: unknown }
+    | { kind: 'join'; code: string }
+    | { kind: 'quick'; mode: string; opts?: unknown }
 
   private hState: Handler<unknown>[] = []
   private hEvent = new Map<string, Handler<unknown>[]>()
@@ -92,6 +95,8 @@ export class Room {
           if (this.session) ws.send(JSON.stringify({ t: 'rejoin', session: this.session }))
           else if (this.intent.kind === 'create') {
             ws.send(JSON.stringify({ t: 'create', mode: this.intent.mode, opts: this.intent.opts, name: this.opts.name }))
+          } else if (this.intent.kind === 'quick') {
+            ws.send(JSON.stringify({ t: 'quick', mode: this.intent.mode, opts: this.intent.opts, name: this.opts.name }))
           } else {
             ws.send(JSON.stringify({ t: 'join', code: this.intent.code, name: this.opts.name }))
           }

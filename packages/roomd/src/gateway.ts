@@ -48,6 +48,14 @@ export type GatewayDeps = {
 export function attachGateway(server: Server, deps: GatewayDeps): { wss: WebSocketServer; close: () => Promise<void> } {
   const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 16 * 1024 })
   const conns = new Set<Conn>()
+  /**
+   * Ghép trận chạy TUẦN TỰ trên toàn node. Mỗi kết nối đã tuần tự riêng, nhưng
+   * hai người bấm "tìm trận" cùng lúc là hai kết nối khác nhau: nếu chạy song
+   * song, cả hai cùng thấy "chưa có phòng chờ" và mỗi người tạo một phòng ->
+   * hai người chờ nhau mãi. Hoặc cả hai cùng thấy một phòng chờ và người thứ
+   * ba lọt vào phòng 2 người. Chuỗi promise này loại cả hai race đó.
+   */
+  let quickChain: Promise<void> = Promise.resolve()
 
   const send = (ws: WebSocket, m: S2C) => { if (ws.readyState === 1) ws.send(encode(m)) }
   const fail = (c: Conn, code: ErrCode, msg?: string) => {
@@ -113,6 +121,22 @@ export function attachGateway(server: Server, deps: GatewayDeps): { wss: WebSock
         const can = room.canJoin()
         if (!can.ok) return fail(c, can.code)
         await enter(c, code, m.name ?? null, false)
+        return
+      }
+      case 'quick': {
+        const mode = typeof m.mode === 'string' && m.mode ? m.mode.slice(0, 32) : 'default'
+        const name = typeof m.name === 'string' ? m.name.slice(0, 24) : null
+        const run = quickChain.then(async () => {
+          if (c.ws.readyState !== 1) return            // bỏ đi trong lúc chờ lượt
+          const open = deps.manager.findQuick(gameId, mode, playerId)
+          if (open) return enter(c, open.code, name, false)
+          const r = await deps.manager.create(gameId, mode, m.opts)
+          if ('err' in r) return fail(c, r.err, r.msg)
+          r.quick = true
+          await enter(c, r.code, name, true)
+        })
+        quickChain = run.catch(() => {})
+        await run
         return
       }
       case 'rejoin': {
