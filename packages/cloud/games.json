@@ -1,0 +1,390 @@
+[
+  {
+    "id": "castle",
+    "name": "Castle Busters",
+    "manifest": {
+      "runtime": {
+        "mode": "offline",
+        "rooms": true,
+        "tick_rate": 30,
+        "max_players": 2,
+        "idle_timeout_sec": 60,
+        "reconnect_window_sec": 30
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime",
+          "standard"
+        ]
+      }
+    },
+    "domains": [
+      "castle.bomclaw.org"
+    ],
+    "created_from": "human"
+  },
+  {
+    "id": "rumba",
+    "name": "Rumba",
+    "manifest": {
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [
+      "rumba.bomclaw.org"
+    ],
+    "created_from": "human"
+  },
+  {
+    "id": "tank-battle",
+    "name": "Tank Battle 90",
+    "manifest": {
+      "game": {
+        "client_dir": "public"
+      },
+      "limits": {
+        "msg_per_sec": 30,
+        "state_bytes": 131072,
+        "cpu_ms_per_tick": 8
+      },
+      "runtime": {
+        "mode": "authoritative",
+        "tick_rate": 30,
+        "max_players": 4,
+        "idle_timeout_sec": 60,
+        "reconnect_window_sec": 30
+      },
+      "capabilities": {
+        "save": false,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [
+      "tank.bomclaw.org"
+    ],
+    "created_from": "human"
+  },
+  {
+    "id": "blockdrop",
+    "name": "Block Drop",
+    "manifest": {
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime",
+          "sprint",
+          "ultra"
+        ]
+      }
+    },
+    "domains": [
+      "drop.bomclaw.org"
+    ],
+    "created_from": "human"
+  },
+  {
+    "id": "neon-lane-runner",
+    "name": "Neon Lane Runner",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "cloudbound-hop",
+    "name": "Cloudbound Hop",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "spiral-drop",
+    "name": "Spiral Drop",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "maze-spark",
+    "name": "Maze Spark",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "ruins-dash",
+    "name": "Ruins Dash",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "tiny-road-hopper",
+    "name": "Tiny Road Hopper",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "rocket-workshop",
+    "name": "Rocket Workshop",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "slice-orchard",
+    "name": "Slice Orchard",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "pulse-cube",
+    "name": "Pulse Cube",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "prism-tower",
+    "name": "Prism Tower",
+    "manifest": {
+      "game": {
+        "client_dir": "dist"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "human"
+  },
+  {
+    "id": "hub",
+    "name": "Arcade Hub",
+    "manifest": {
+      "game": {
+        "tagline": "Danh mục + Forge",
+        "client_dir": "."
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": false,
+        "leaderboard": []
+      }
+    },
+    "domains": [
+      "play.bomclaw.org"
+    ],
+    "created_from": "human"
+  },
+  {
+    "id": "u-sao-bang-cua-ngoc-bs6qu",
+    "name": "Sao Bang Cua Ngoc",
+    "manifest": {
+      "game": {
+        "tagline": "Né · tốc độ 3/5",
+        "client_dir": "."
+      },
+      "forge": {
+        "hue": 285,
+        "speed": 3,
+        "density": 3,
+        "template": "dodge"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": false,
+        "leaderboard": [
+          "alltime"
+        ]
+      }
+    },
+    "domains": [],
+    "created_from": "forge"
+  },
+  {
+    "id": "queens",
+    "name": "Queens",
+    "manifest": {
+      "game": {
+        "tagline": "Câu đố đặt hậu — mỗi hàng, cột, vùng một hậu"
+      },
+      "runtime": {
+        "mode": "offline"
+      },
+      "capabilities": {
+        "save": true,
+        "leaderboard": [
+          "daily",
+          "alltime"
+        ]
+      }
+    },
+    "domains": [
+      "queens.bomclaw.org"
+    ],
+    "created_from": "human"
+  },
+  {
+    "id": "test-other",
+    "name": "Other",
+    "manifest": {},
+    "domains": [],
+    "created_from": "human"
+  }
+]
